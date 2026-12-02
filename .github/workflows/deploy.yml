@@ -49,6 +49,7 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
 
+    
       - name: Deploy on AWS EC2
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -57,8 +58,6 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             cd ~/flipkart-style-commerce
-            export DOCKERHUB_USERNAME='${{ secrets.DOCKERHUB_USERNAME }}'
-            export IMAGE_TAG='latest'
-            sudo docker compose pull api
-            sudo docker compose up -d --remove-orphans
+            sudo env DOCKERHUB_USERNAME='${{ secrets.DOCKERHUB_USERNAME }}' IMAGE_TAG='latest' docker compose pull api
+            sudo env DOCKERHUB_USERNAME='${{ secrets.DOCKERHUB_USERNAME }}' IMAGE_TAG='latest' docker compose up -d --remove-orphans
             sudo docker image prune -f
