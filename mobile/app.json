@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "ShopEasy",
+    "slug": "shopeasy-commerce",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.shopeasy"
+    },
+    "android": {
+      "package": "com.example.shopeasy",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": []
+  }
+}
